@@ -1,0 +1,407 @@
+{
+  "data": {
+    "mode": "csv",
+    "files": {
+      "DE-LU": {
+        "path": "C:\\Games\\Univer\\teza_master\\evaluation_of_spatio-temporal_task_scheduling\\data\\DE-LU_generation_with_estimated_carbon_intensity.csv",
+        "sha256": "a734be1c4af6ba2448e6939051cfaaccd9f70a20fd1ed934061f1dbe38d9dd67"
+      },
+      "FR": {
+        "path": "C:\\Games\\Univer\\teza_master\\evaluation_of_spatio-temporal_task_scheduling\\data\\FR_generation_with_estimated_carbon_intensity.csv",
+        "sha256": "3d992d77674ec727cabe7a9e06bb316986dd861f8d5366cbb6c6bd4ceb8eeb60"
+      },
+      "NL": {
+        "path": "C:\\Games\\Univer\\teza_master\\evaluation_of_spatio-temporal_task_scheduling\\data\\NL_generation_with_estimated_carbon_intensity.csv",
+        "sha256": "ca2ead0df16fa3e50a0dba9d9db90c87d440c080b3494d7095caee91e3725fa6"
+      },
+      "PL": {
+        "path": "C:\\Games\\Univer\\teza_master\\evaluation_of_spatio-temporal_task_scheduling\\data\\PL_generation_with_estimated_carbon_intensity.csv",
+        "sha256": "0e5b223f239fa3b7aacf5a4998182999cb09c9dbb2e84725caf96f13be491310"
+      },
+      "SE": {
+        "path": "C:\\Games\\Univer\\teza_master\\evaluation_of_spatio-temporal_task_scheduling\\data\\SE_aggregated_generation_with_estimated_carbon_intensity.csv",
+        "sha256": "0b9a6251ea5872f0f60d308b5b5d000c5591d565720aa7ce8f05159fa2999846"
+      },
+      "NO": {
+        "path": "C:\\Games\\Univer\\teza_master\\evaluation_of_spatio-temporal_task_scheduling\\data\\NO_aggregated_generation_with_estimated_carbon_intensity.csv",
+        "sha256": "267f261a3518dce2441fca8b327c1337d0515c391b4f0f84db4d9ff1acca4fb3"
+      },
+      "FI": {
+        "path": "C:\\Games\\Univer\\teza_master\\evaluation_of_spatio-temporal_task_scheduling\\data\\FI_generation_with_estimated_carbon_intensity.csv",
+        "sha256": "035c03e790034945f27dab25fa5cd13ce5e0a2a874ee39536cf61030ed84b76f"
+      }
+    }
+  },
+  "start_utc": "2026-09-14 00:00:00+00:00",
+  "slot_hours": 0.25,
+  "horizon_slots": 288,
+  "arrival_slots": 192,
+  "regions": [
+    "DE-LU",
+    "FR",
+    "NL",
+    "PL",
+    "SE",
+    "NO",
+    "FI"
+  ],
+  "n_jobs": 1200,
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "power_kw": [
+    35.0,
+    35.0,
+    35.0,
+    35.0,
+    35.0,
+    35.0,
+    35.0
+  ],
+  "concurrency": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+  ],
+  "link_gb_per_slot": 40.0,
+  "scenarios": [
+    {
+      "name": "immediate_only",
+      "hard_fraction": 0.0,
+      "capacity_scale": 1.0,
+      "network_eta": 0.01,
+      "bursty": false,
+      "pinned_fraction": 0.0
+    },
+    {
+      "name": "hard25_immediate75",
+      "hard_fraction": 0.25,
+      "capacity_scale": 1.0,
+      "network_eta": 0.01,
+      "bursty": false,
+      "pinned_fraction": 0.0
+    },
+    {
+      "name": "hard50_immediate50",
+      "hard_fraction": 0.5,
+      "capacity_scale": 1.0,
+      "network_eta": 0.01,
+      "bursty": false,
+      "pinned_fraction": 0.0
+    },
+    {
+      "name": "hard75_immediate25",
+      "hard_fraction": 0.75,
+      "capacity_scale": 1.0,
+      "network_eta": 0.01,
+      "bursty": false,
+      "pinned_fraction": 0.0
+    },
+    {
+      "name": "hard_only",
+      "hard_fraction": 1.0,
+      "capacity_scale": 1.0,
+      "network_eta": 0.01,
+      "bursty": false,
+      "pinned_fraction": 0.0
+    },
+    {
+      "name": "tight_capacity",
+      "hard_fraction": 0.5,
+      "capacity_scale": 0.3,
+      "network_eta": 0.01,
+      "bursty": false,
+      "pinned_fraction": 0.0
+    },
+    {
+      "name": "bursty_arrivals",
+      "hard_fraction": 0.5,
+      "capacity_scale": 1.0,
+      "network_eta": 0.01,
+      "bursty": true,
+      "pinned_fraction": 0.0
+    },
+    {
+      "name": "high_transfer_energy",
+      "hard_fraction": 0.5,
+      "capacity_scale": 1.0,
+      "network_eta": 0.05,
+      "bursty": false,
+      "pinned_fraction": 0.0
+    },
+    {
+      "name": "half_pinned_to_home",
+      "hard_fraction": 0.5,
+      "capacity_scale": 1.0,
+      "network_eta": 0.01,
+      "bursty": false,
+      "pinned_fraction": 0.5
+    }
+  ],
+  "forecast": {
+    "lags": [
+      1,
+      2,
+      4,
+      96
+    ],
+    "ridge_alpha": 10.0,
+    "history_slots": 672,
+    "issue_resolution_slots": 1,
+    "upper_clip_history_multiplier": 2
+  },
+  "milp": {
+    "enabled": true,
+    "jobs": 140,
+    "limit_seconds": 60.0,
+    "target_gap": 0.01,
+    "logs": [
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 7.404691600007936,
+        "variables": 10472,
+        "objective": 49.78831934688936,
+        "dual_bound": 49.734602518459155,
+        "gap": 0.0010789042316520807,
+        "rejection_cost_M": 1085.415268314137,
+        "has_incumbent": true,
+        "policy": "Forecast MILP"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 7.2589115999871865,
+        "variables": 10472,
+        "objective": 48.84760274418269,
+        "dual_bound": 48.781103796599766,
+        "gap": 0.0013613553961118606,
+        "rejection_cost_M": 1068.2837231394328,
+        "has_incumbent": true,
+        "policy": "Perfect-information MILP benchmark"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 0.3668180999811739,
+        "variables": 1120,
+        "objective": 53.31316675835112,
+        "dual_bound": 53.30705514818132,
+        "gap": 0.0001146360372383242,
+        "rejection_cost_M": 1020.1863115327133,
+        "has_incumbent": true,
+        "scenario": "immediate_only",
+        "seed": 41,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 0.5321900999406353,
+        "variables": 1120,
+        "objective": 53.348883803490544,
+        "dual_bound": 53.34664128840411,
+        "gap": 4.2034901699100685e-05,
+        "rejection_cost_M": 1051.389269272091,
+        "has_incumbent": true,
+        "scenario": "immediate_only",
+        "seed": 42,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 0.518354200059548,
+        "variables": 1120,
+        "objective": 56.89657522631023,
+        "dual_bound": 56.875688029513555,
+        "gap": 0.0003671081556947545,
+        "rejection_cost_M": 1129.2345783010128,
+        "has_incumbent": true,
+        "scenario": "immediate_only",
+        "seed": 43,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 3.969330499996431,
+        "variables": 5866,
+        "objective": 51.13769251998354,
+        "dual_bound": 51.0916886158491,
+        "gap": 0.000899608524895017,
+        "rejection_cost_M": 1050.5292808730896,
+        "has_incumbent": true,
+        "scenario": "hard25_immediate75",
+        "seed": 41,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 4.0801885999972,
+        "variables": 5740,
+        "objective": 51.844893901841495,
+        "dual_bound": 51.67625685788228,
+        "gap": 0.003252722327458084,
+        "rejection_cost_M": 1082.9465497880683,
+        "has_incumbent": true,
+        "scenario": "hard25_immediate75",
+        "seed": 42,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 8.410853599896654,
+        "variables": 5663,
+        "objective": 54.295771135808515,
+        "dual_bound": 54.17878670634895,
+        "gap": 0.0021545771799971955,
+        "rejection_cost_M": 1155.7878295087053,
+        "has_incumbent": true,
+        "scenario": "hard25_immediate75",
+        "seed": 43,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 11.960101199918427,
+        "variables": 10472,
+        "objective": 48.84760274418269,
+        "dual_bound": 48.781103796599766,
+        "gap": 0.0013613553961118606,
+        "rejection_cost_M": 1068.2837231394328,
+        "has_incumbent": true,
+        "scenario": "hard50_immediate50",
+        "seed": 41,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 8.650488900020719,
+        "variables": 9695,
+        "objective": 50.890278690624484,
+        "dual_bound": 50.474765164621466,
+        "gap": 0.008164889969045658,
+        "rejection_cost_M": 1098.0804844161407,
+        "has_incumbent": true,
+        "scenario": "hard50_immediate50",
+        "seed": 42,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 8.561696400051005,
+        "variables": 10213,
+        "objective": 52.46945848864066,
+        "dual_bound": 52.223624169467534,
+        "gap": 0.0046852840920084795,
+        "rejection_cost_M": 1168.6423713317017,
+        "has_incumbent": true,
+        "scenario": "hard50_immediate50",
+        "seed": 43,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 10.356882499996573,
+        "variables": 15729,
+        "objective": 48.454893754375355,
+        "dual_bound": 48.05593505814883,
+        "gap": 0.008233609968250052,
+        "rejection_cost_M": 1095.9090942733849,
+        "has_incumbent": true,
+        "scenario": "hard75_immediate25",
+        "seed": 41,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 10.82873309997376,
+        "variables": 14196,
+        "objective": 49.443809489386034,
+        "dual_bound": 49.14998965550764,
+        "gap": 0.005942499918851688,
+        "rejection_cost_M": 1115.5809627834149,
+        "has_incumbent": true,
+        "scenario": "hard75_immediate25",
+        "seed": 42,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 13.342974299914204,
+        "variables": 14595,
+        "objective": 51.29865267347214,
+        "dual_bound": 50.99519343641009,
+        "gap": 0.005915540101874386,
+        "rejection_cost_M": 1181.0274095853858,
+        "has_incumbent": true,
+        "scenario": "hard75_immediate25",
+        "seed": 43,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 14.552727399975993,
+        "variables": 20356,
+        "objective": 47.93131910781524,
+        "dual_bound": 47.87565804920077,
+        "gap": 0.0011612669889027316,
+        "rejection_cost_M": 1108.066401112001,
+        "has_incumbent": true,
+        "scenario": "hard_only",
+        "seed": 41,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "seconds": 51.99523379991297,
+        "variables": 19103,
+        "objective": 48.832024299247564,
+        "dual_bound": 48.50959205962815,
+        "gap": 0.006602884976537519,
+        "rejection_cost_M": 1143.1093965425885,
+        "has_incumbent": true,
+        "scenario": "hard_only",
+        "seed": 42,
+        "experiment": "workload_mix"
+      },
+      {
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "seconds": 60.06861049996223,
+        "variables": 19789,
+        "objective": 52.14199399390958,
+        "dual_bound": 50.46671086949098,
+        "gap": 0.03212924930746375,
+        "rejection_cost_M": 1196.529315862785,
+        "has_incumbent": true,
+        "scenario": "hard_only",
+        "seed": 43,
+        "experiment": "workload_mix"
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.15.2",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  }
+}
