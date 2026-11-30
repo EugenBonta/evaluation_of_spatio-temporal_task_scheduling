@@ -1,0 +1,16 @@
+scenario,seed,status,proposed_jobs,fixed_jobs
+immediate_only,41,compared,140,140
+immediate_only,42,compared,140,140
+immediate_only,43,compared,140,140
+hard25_immediate75,41,compared,140,140
+hard25_immediate75,42,compared,140,140
+hard25_immediate75,43,compared,140,140
+hard50_immediate50,41,compared,140,140
+hard50_immediate50,42,compared,140,140
+hard50_immediate50,43,compared,140,140
+hard75_immediate25,41,compared,140,140
+hard75_immediate25,42,compared,140,140
+hard75_immediate25,43,compared,140,140
+hard_only,41,compared,140,140
+hard_only,42,compared,140,140
+hard_only,43,compared,140,140
