@@ -2,7 +2,7 @@
 status,1
 success_optimality_proven,False
 message,Time limit reached. (HiGHS Status 13: Time limit reached)
-objective_kgCO2eq,487.7465752074809
-mip_gap,0.22974601341378895
+objective_kgCO2eq,476.8438678907188
+mip_gap,0.21211479342368103
 candidate_variables,8400
 jobs,1200

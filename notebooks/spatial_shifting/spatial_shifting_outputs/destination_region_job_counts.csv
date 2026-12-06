@@ -3,4 +3,4 @@ Local-only,161,161,165,161,151,162,148
 Home-first / carbon-unaware,203,188,178,165,154,164,148
 Greedy Spatial (CI-only),243,198,100,22,196,146,295
 Greedy Spatial (compute + network),234,200,112,22,198,144,290
-MILP spatial oracle,180,206,98,73,195,252,196
+MILP spatial oracle,150,186,103,41,204,282,234
